@@ -16,7 +16,12 @@ PUNCHLINE = " so I'm currently in a horizontal meeting with the floor."
 
 def build_entry() -> str:
     """Assemble the excuse from its setup and its punchline."""
-    return SETUP + PUNCHLINE
+    entry = SETUP + PUNCHLINE
+    if not 1 <= len(entry) <= 180:
+        raise ValueError(f"entry is {len(entry)} chars, must be 1-180")
+    if "\n" in entry:
+        raise ValueError("entry must be a single line")
+    return entry
 
 
 def write_entry(text: str) -> str:
